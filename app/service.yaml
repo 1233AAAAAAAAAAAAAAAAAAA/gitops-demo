@@ -1,0 +1,18 @@
+cat > app/service.yaml <<'EOF'
+apiVersion: v1
+kind: Service
+metadata:
+name: demo-web
+spec:
+# envoie le trafic vers les pods qui portent ce label
+selector:
+app: demo-web
+ports:
+- port: 80
+targetPort: 80
+EOF
+# Envoyer le tout sur GitHub (branche main)
+git add app
+git commit -m "Ajout de l'application demo-web"
+git branch -M main
+git push -u origin main
